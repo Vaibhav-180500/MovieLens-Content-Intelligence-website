@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown, Database, Code, BarChart3, Layers } from 'lucide-react';
+import { ChevronDown, Database, Code, BarChart3, Layers, Github } from 'lucide-react';
 
 const Hero: React.FC = () => {
   const scrollToDashboard = () => {
@@ -38,6 +38,7 @@ const Hero: React.FC = () => {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
+          className="bg-black/60 backdrop-blur-md rounded-3xl p-8 md:p-12 border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)]"
         >
           <h2 className="text-cyber-teal font-mono text-lg mb-4 tracking-widest uppercase">
             Data Analytics Project
@@ -49,15 +50,29 @@ const Hero: React.FC = () => {
             End-to-End Analytics: From Raw Data to Content Intelligence.
           </p>
 
-          <motion.button
-            whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(0, 229, 255, 0.5)" }}
-            whileTap={{ scale: 0.95 }}
-            onClick={scrollToDashboard}
-            className="px-8 py-4 bg-cyber-teal text-black font-bold text-lg rounded-full transition-colors flex items-center gap-2 mx-auto shadow-lg shadow-cyber-teal/20"
-          >
-            View the Dashboard
-            <ChevronDown size={20} />
-          </motion.button>
+          <div className="flex flex-col md:flex-row gap-4 justify-center items-center">
+            <motion.button
+              whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(0, 229, 255, 0.5)" }}
+              whileTap={{ scale: 0.95 }}
+              onClick={scrollToDashboard}
+              className="px-8 py-4 bg-cyber-teal text-black font-bold text-lg rounded-full transition-colors flex items-center gap-2 shadow-lg shadow-cyber-teal/20"
+            >
+              View the Dashboard
+              <ChevronDown size={20} />
+            </motion.button>
+
+            <motion.a
+              href="https://github.com/Vaibhav-180500/MovieLens-Content-Intelligence-dbt-Snowflake-Tableau"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.2)" }}
+              whileTap={{ scale: 0.95 }}
+              className="px-8 py-4 bg-white/10 text-white font-bold text-lg rounded-full transition-colors flex items-center gap-2 border border-white/20 backdrop-blur-sm"
+            >
+              <Github size={20} />
+              Full Project on GitHub
+            </motion.a>
+          </div>
         </motion.div>
 
         {/* Floating Tech Stack Card */}
